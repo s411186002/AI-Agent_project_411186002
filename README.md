@@ -4,9 +4,9 @@
 
 ## 一、閱讀與展示順序
 
-1. 閱讀 [三頁實驗報告](docs/CoursePilot_HW3_Report.pdf)。
-2. 檢查 [資料集](data/experiment_cases.json)及 [逐案 Before / After 結果](evidence/results.csv)。
-3. 用下方指令展示依賴案例，讀取 [執行追蹤](evidence/dependency-demo.json)。
+1. 閱讀 [三頁實驗報告]。
+2. 檢查 [資料集]及 [逐案 Before / After 結果]。
+3. 用下方指令展示依賴案例，讀取 [執行追蹤]。
 4. 重跑全部測試與實驗，檢查摘要是否為 Before 9/16、After 16/16。
 
 本機實際測量：16 個診斷案例，各版本各重跑 5 次，共 160 次 Agent 執行；Before 9/16（56.25%），After 16/16（100%）。8 個無相依功能對照案例均通過。另有 16 項 unittest 通過（包含沿用作業 2 的 10 項）。結果是功能正確性檢查，不表示所有一般情境都達到 100%。
