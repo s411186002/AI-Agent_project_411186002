@@ -1,56 +1,78 @@
-# CoursePilot 個人專案｜作業 2
+# CoursePilot 作業 3：相依任務的狀態管理與排程實驗
 
-CoursePilot 將已確認的課程任務與可用時段轉成可檢查的學習計畫。可查任務、產生排程，或依新的時段與完成狀態重新安排。使用 CLI 及 JSON，無需模型、API 金鑰或外部 Python 套件。
+延續作業 2 的單一、目標導向 Agent。新增 dependencies 欄位，讓「先讀資料再寫報告」成為可執行且可檢查的限制；保留原始作業 2 程式作為 Before。這一版仍使用 Agent Logic，不使用 LLM、ReAct、RAG 或外部 API，無需金鑰。課程第 7 節允許依需求選擇 Planning／State Management 等技術。
 
-# CoursePilot 技術說明
+## 一、閱讀與展示順序
 
-## 專案延續與架構
+1. 閱讀 [三頁實驗報告](docs/CoursePilot_HW3_Report.pdf)。
+2. 檢查 [資料集](data/experiment_cases.json)及 [逐案 Before / After 結果](evidence/results.csv)。
+3. 用下方指令展示依賴案例，讀取 [執行追蹤](evidence/dependency-demo.json)。
+4. 重跑全部測試與實驗，檢查摘要是否為 Before 9/16、After 16/16。
 
-學生可輸入查詢、排程或重新排程目標，Agent 讀取已確認的課程任務與時段，依當前狀態選擇工具，再用驗證結果決定回傳完整計畫、部分計畫或要求補件。
+本機實際測量：16 個診斷案例，各版本各重跑 5 次，共 160 次 Agent 執行；Before 9/16（56.25%），After 16/16（100%）。8 個無相依功能對照案例均通過。另有 16 項 unittest 通過（包含沿用作業 2 的 10 項）。結果是功能正確性檢查，不表示所有一般情境都達到 100%。
 
-```mermaid
-flowchart TD
-  U["使用者：目標＋任務與時段"] --> D["Agent：讀取資料工具"]
-  D --> G{"依目標與資料狀態決策"}
-  G -->|查詢| L["回傳任務及來源"]
-  G -->|資料缺漏| A["請補期限或時段"]
-  G -->|可規劃| P["排程工具"]
-  P --> V["獨立限制驗證工具"]
-  V -->|驗證不通過| E["拒絕候選排程"]
-  V -->|驗證通過| R["完整計畫或部分計畫＋不足工時"]
+## 二、用 Podman 執行
+
+Windows／macOS 需先安裝 Podman 並啟動 machine，Linux 可直接使用。尚未建立 VM 時執行 `podman machine init --now`；已有但停止則執行 `podman machine start`。首次建置需網路下載 Python 基底映像；執行與實驗不需網路。所有 Agent、工具與實驗均在容器內執行。
+
+在本目錄執行：
+
+```text
+podman build -t coursepilot:hw3 .
+podman run --rm --network none coursepilot:hw3 plan --case dependency
+podman run --rm --network none --entrypoint python coursepilot:hw3 -m unittest discover -s tests -v
+podman run --rm --network none --entrypoint python coursepilot:hw3 experiment.py --output /tmp/results
 ```
 
-除使用者操作的終端外，Agent、工具與測試都由一個 Podman 容器執行。一次請求的狀態包含目標、資料、候選排程、檢查結果與事件追蹤。這是 goal-based、state-based Agent：依工具觀察走不同分支。未採用 LLM ReAct，因為這一階段只有三個明確目標與有限的工具順序，程式化分支即可驗證。工具追蹤採用 Decision → Tool Call → Observation 格式，並非模型思考紀錄。
+最後一條會顯示實驗摘要；容器刪除後不保留結果檔。要保存容器的 CSV、完整 trace 與 summary，Linux Bash 可使用：
 
-## 工具定義
+```bash
+mkdir -p evidence-ci
+podman run --rm --network none --user 0:0 -v "$PWD/evidence-ci:/results:Z" --entrypoint python coursepilot:hw3 experiment.py --output /results
+```
 
-| 名稱 | 目的 | 輸入 | 輸出 | 錯誤處理 |
-|---|---|---|---|---|
-| `load_case` | 實際讀取並驗證檔案 | JSON 路徑 | 任務與時段 | 檔案或格式錯誤記錄 observation，回傳 `data_error` |
-| `build_schedule` | 依較早期限優先配置，每塊 30 分鐘 | 已確定期限的待辦、已驗證時段 | 包含 ID、開始及結束的區塊 | 無合法區塊時保留部分或空計畫，交由驗證器計算未排工時 |
-| `validate_schedule` | 獨立檢查候選計畫 | 待辦、時段、候選區塊 | `valid`、`errors`、`remaining_minutes` | 拒絕未知任務、重疊、過期、超額或非法時段；Agent 不輸出錯誤候選 |
+GitHub Actions 已包含保存與上傳結果的步驟，Windows 使用者可直接利用 CI，避免處理掛載路徑。
 
-排程工具將重疊可用時段轉成不重複的半小時區塊，再將可分割任務依期限排序。驗證不依賴排程的結果標記，會重新計算每項工作配置量；沒有錯誤但尚有未安排工時時，狀態為 `insufficient`。
+## 三、本機開發及自訂輸入
 
-## 實際完整追蹤
+Python 3.12，執行程式與測試只用標準函式庫，不必 pip install。無必要環境變數；Windows 終端可加 `-X utf8` 防止中文顯示亂碼。
 
-對應 [原始 JSON]；由 CLI 實際執行產生。
+```text
+python -X utf8 coursepilot.py plan --case dependency
+python -X utf8 coursepilot.py tasks --case success
+python -X utf8 coursepilot.py replan --file data/changed.json
+python -X utf8 -m unittest discover -s tests -v
+python -X utf8 experiment.py --output evidence
+```
 
-| 步驟 | 事件 | 觀察到的內容 |
-|---|---|---|
-| 1 | User Input | `plan --case success` |
-| 2–4 | Decision → Tool Call → Observation | 呼叫 `load_case`；讀到 DB01（90 分鐘）、AI01（60 分鐘）及兩段可用時段 |
-| 5–7 | Decision → Tool Call → Observation | 期限與時段均已提供，呼叫 `build_schedule`；取得五個 30 分鐘區塊 |
-| 8–10 | Decision → Tool Call → Observation | 呼叫 `validate_schedule`；取得 `valid: true`，無錯誤、無未排工時 |
-| 11–12 | Decision → Result | 採用完整計畫，`status: ok`；DB01 三塊、AI01 兩塊，保留任務來源 |
+Before 單獨演示：`python -X utf8 baseline/coursepilot_hw2.py plan --file data/dependency.json`。它會先排 A_report，After 則先排 Z_read。Before 程式保持原樣，沒有加入對新欄位的理解。
 
-## 失敗情境與測試證據
+複製 data/dependency.json，新增或修改任務的 `dependencies: ["前置任務ID"]`。可以省略或使用空陣列。每項前置任務必須存在；循環、重複 ID、完成狀態矛盾會回傳 data_error。已完成前置任務視為規劃開始前完成。未知期限回傳 needs_deadline；空時段回傳 needs_windows；容量不足回傳 insufficient，不捏造可行計畫。
 
-| 情境 | 原因 | 處理及實際結果 |
-|---|---|---|
-| [期限不明]| 公告只有「下週五」，沒有參考日期 | 讀取後停止排程，回傳 `needs_deadline`；請確認 DB01 日期後重跑 |
-| [期限前容量不足] | 雖有 90 分鐘可用時間，但期限前只有 30 分鐘 | 回傳 `insufficient`，僅列合法的 30 分鐘區塊，DB01 尚缺 60 分鐘；建議增加期限前的可用時段 |
-| 候選計畫錯誤 | 測試注入未知任務的區塊 | Agent 回傳 `invalid_schedule`，不提供錯誤候選；驗證器也另測重疊與超期 |
-| [重新規劃]（對照成功） | DB01 已完成且時段改成週四 | `ok`；只排 AI01，使用新時段 |
+輸出保留 trace、狀態、來源與合法的 30 分鐘區塊。時區固定 +08:00，輸入對齊半小時，最多 100 項任務及七天內時段。必須先從可用時段扣除固定活動。本版只按整項任務 done／pending 重新規劃，不提供部分進度、長期資料庫或保存計畫。
 
-[本機測試紀錄]：10 項通過，涵蓋成功追蹤、重新規劃、資料錯誤、未確認期限、容量不足與驗證分支。容器驗證已經在 GitHub Actions 執行通過。
+## 四、程式與實驗檔案
+
+- `baseline/coursepilot_hw2.py`：未修改的作業 2 基準，SHA-256 記錄於 evidence/summary.json。
+- `coursepilot.py`：相依圖檢查、動態 ready 狀態、期限向前傳遞與相依驗證。
+- `data/experiment_cases.json`：固定 16 個案例，人工指定預期狀態；不在實驗時重新產生。
+- `make_dataset.py`：資料集的可重現建置原稿。
+- `experiment.py`：Before／After 配對評估，獨立輸出檢查器，計時、工具次數與 CSV。
+- `evidence/`：本機真實結果；`summary.json` 含環境及 SHA-256，`traces.json` 含全部 160 次追蹤。
+- `tests/`：回歸、相依、反例與驗證器測試。
+- `docs/`：報告及設計說明。
+
+## 五、GitHub 上傳與繳交
+
+沿用原本 repository，不需另建專案。將此資料夾的「內容」更新至 repository 根目錄，保留 baseline、data、tests、docs、evidence 與新版本檔案。先保存舊作業 2（Git 歷史或原本提交連結），不要刪除其紀錄。
+
+用網頁上傳時，請將 `.github/workflows/podman.yml` 的內容以鉛筆編輯更新，並補上 `.containerignore`、`.gitignore`；點號檔案若不能拖曳，可用 Create new file。原有 HW2 workflow 同路徑會被更新為 HW3；新流程叫 **Podman HW3 experiment**。成功後下載 artifact **hw3-podman-experiment** 留存，將 repository 連結、這份 PDF 與 Actions 執行連結依課程管道於 **12/6** 提交。
+
+目前本機沒有可用 Podman；本機結果來自 Python，不是容器結果。GitHub 新版 workflow 尚未執行，須看到最新提交的綠勾才算完成容器驗證。CI 內會實際建置並重跑測試、比較實驗；環境不同時延遲數字會不同，但預期成功數一致。
+
+## 六、除錯
+
+- data_error：看 trace 中 error，確認相依 ID、循環、狀態及日期格式。
+- insufficient：查看 remaining_minutes；未排任務可等待前置任務完成，請增加期限前時段或調整工時。
+- 容器建置失敗：查看 Actions 的 Test and compare inside Podman；確認檔案在根目錄而非多套一層資料夾。
+- 不需強行加入 LLM。此階段驗證的是規劃與狀態管理；自然語言與 RAG 可在期末視需求追加。
