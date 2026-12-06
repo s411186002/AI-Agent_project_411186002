@@ -1,0 +1,23 @@
+{
+  "python": "3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "repeats": 5,
+  "dataset_sha256": "011bdff4e8501821847a28cc24756183109f210be359b7cd3ebdfdd3c083fd27",
+  "baseline_sha256": "daea0d6679ee59501a6ab41e98160376c928810c557809476cb47ce4833e80a1",
+  "before": {
+    "passed": 9,
+    "total": 16,
+    "dependency_passed": 1,
+    "control_passed": 8,
+    "mean_ms": 1.4743850000058956,
+    "mean_tool_calls": 2.5
+  },
+  "after": {
+    "passed": 16,
+    "total": 16,
+    "dependency_passed": 8,
+    "control_passed": 8,
+    "mean_ms": 2.191153749959085,
+    "mean_tool_calls": 2.125
+  }
+}

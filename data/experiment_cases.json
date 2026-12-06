@@ -1,0 +1,525 @@
+[
+  {
+    "id": "D01_reversed_ids",
+    "group": "dependency",
+    "goal": "plan",
+    "expected_status": "ok",
+    "input": {
+      "tasks": [
+        {
+          "id": "A_report",
+          "title": "A_report",
+          "source": "人工模擬課程作業 §1",
+          "due": "2026-12-04T21:00:00+08:00",
+          "minutes": 30,
+          "dependencies": [
+            "Z_read"
+          ],
+          "status": "pending"
+        },
+        {
+          "id": "Z_read",
+          "title": "Z_read",
+          "source": "人工模擬課程作業 §1",
+          "due": "2026-12-04T21:00:00+08:00",
+          "minutes": 30,
+          "dependencies": [],
+          "status": "pending"
+        }
+      ],
+      "windows": [
+        {
+          "start": "2026-12-03T19:00:00+08:00",
+          "end": "2026-12-03T21:00:00+08:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "D02_late_parent_due",
+    "group": "dependency",
+    "goal": "plan",
+    "expected_status": "ok",
+    "input": {
+      "tasks": [
+        {
+          "id": "read",
+          "title": "read",
+          "source": "人工模擬課程作業 §1",
+          "due": "2026-12-05T21:00:00+08:00",
+          "minutes": 30,
+          "dependencies": [],
+          "status": "pending"
+        },
+        {
+          "id": "report",
+          "title": "report",
+          "source": "人工模擬課程作業 §1",
+          "due": "2026-12-04T21:00:00+08:00",
+          "minutes": 30,
+          "dependencies": [
+            "read"
+          ],
+          "status": "pending"
+        }
+      ],
+      "windows": [
+        {
+          "start": "2026-12-03T19:00:00+08:00",
+          "end": "2026-12-03T21:00:00+08:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "D03_chain",
+    "group": "dependency",
+    "goal": "plan",
+    "expected_status": "ok",
+    "input": {
+      "tasks": [
+        {
+          "id": "A_submit",
+          "title": "A_submit",
+          "source": "人工模擬課程作業 §1",
+          "due": "2026-12-04T21:00:00+08:00",
+          "minutes": 30,
+          "dependencies": [
+            "B_write"
+          ],
+          "status": "pending"
+        },
+        {
+          "id": "B_write",
+          "title": "B_write",
+          "source": "人工模擬課程作業 §1",
+          "due": "2026-12-04T21:00:00+08:00",
+          "minutes": 30,
+          "dependencies": [
+            "Z_read"
+          ],
+          "status": "pending"
+        },
+        {
+          "id": "Z_read",
+          "title": "Z_read",
+          "source": "人工模擬課程作業 §1",
+          "due": "2026-12-04T21:00:00+08:00",
+          "minutes": 30,
+          "dependencies": [],
+          "status": "pending"
+        }
+      ],
+      "windows": [
+        {
+          "start": "2026-12-03T19:00:00+08:00",
+          "end": "2026-12-03T21:00:00+08:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "D04_diamond",
+    "group": "dependency",
+    "goal": "plan",
+    "expected_status": "ok",
+    "input": {
+      "tasks": [
+        {
+          "id": "A_final",
+          "title": "A_final",
+          "source": "人工模擬課程作業 §1",
+          "due": "2026-12-04T21:00:00+08:00",
+          "minutes": 30,
+          "dependencies": [
+            "B_draft",
+            "C_chart"
+          ],
+          "status": "pending"
+        },
+        {
+          "id": "B_draft",
+          "title": "B_draft",
+          "source": "人工模擬課程作業 §1",
+          "due": "2026-12-04T21:00:00+08:00",
+          "minutes": 30,
+          "dependencies": [
+            "Z_data"
+          ],
+          "status": "pending"
+        },
+        {
+          "id": "C_chart",
+          "title": "C_chart",
+          "source": "人工模擬課程作業 §1",
+          "due": "2026-12-04T21:00:00+08:00",
+          "minutes": 30,
+          "dependencies": [
+            "Z_data"
+          ],
+          "status": "pending"
+        },
+        {
+          "id": "Z_data",
+          "title": "Z_data",
+          "source": "人工模擬課程作業 §1",
+          "due": "2026-12-04T21:00:00+08:00",
+          "minutes": 30,
+          "dependencies": [],
+          "status": "pending"
+        }
+      ],
+      "windows": [
+        {
+          "start": "2026-12-03T19:00:00+08:00",
+          "end": "2026-12-03T21:00:00+08:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "D05_done_parent",
+    "group": "dependency",
+    "goal": "plan",
+    "expected_status": "ok",
+    "input": {
+      "tasks": [
+        {
+          "id": "read",
+          "title": "read",
+          "source": "人工模擬課程作業 §1",
+          "due": "2026-12-04T21:00:00+08:00",
+          "minutes": 30,
+          "dependencies": [],
+          "status": "done"
+        },
+        {
+          "id": "write",
+          "title": "write",
+          "source": "人工模擬課程作業 §1",
+          "due": "2026-12-04T21:00:00+08:00",
+          "minutes": 30,
+          "dependencies": [
+            "read"
+          ],
+          "status": "pending"
+        }
+      ],
+      "windows": [
+        {
+          "start": "2026-12-03T19:00:00+08:00",
+          "end": "2026-12-03T21:00:00+08:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "D06_cycle",
+    "group": "dependency",
+    "goal": "plan",
+    "expected_status": "data_error",
+    "input": {
+      "tasks": [
+        {
+          "id": "A",
+          "title": "A",
+          "source": "人工模擬課程作業 §1",
+          "due": "2026-12-04T21:00:00+08:00",
+          "minutes": 30,
+          "dependencies": [
+            "B"
+          ],
+          "status": "pending"
+        },
+        {
+          "id": "B",
+          "title": "B",
+          "source": "人工模擬課程作業 §1",
+          "due": "2026-12-04T21:00:00+08:00",
+          "minutes": 30,
+          "dependencies": [
+            "A"
+          ],
+          "status": "pending"
+        }
+      ],
+      "windows": [
+        {
+          "start": "2026-12-03T19:00:00+08:00",
+          "end": "2026-12-03T21:00:00+08:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "D07_unknown_parent",
+    "group": "dependency",
+    "goal": "plan",
+    "expected_status": "data_error",
+    "input": {
+      "tasks": [
+        {
+          "id": "A",
+          "title": "A",
+          "source": "人工模擬課程作業 §1",
+          "due": "2026-12-04T21:00:00+08:00",
+          "minutes": 30,
+          "dependencies": [
+            "missing"
+          ],
+          "status": "pending"
+        }
+      ],
+      "windows": [
+        {
+          "start": "2026-12-03T19:00:00+08:00",
+          "end": "2026-12-03T21:00:00+08:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "D08_inconsistent_done",
+    "group": "dependency",
+    "goal": "plan",
+    "expected_status": "data_error",
+    "input": {
+      "tasks": [
+        {
+          "id": "A",
+          "title": "A",
+          "source": "人工模擬課程作業 §1",
+          "due": "2026-12-04T21:00:00+08:00",
+          "minutes": 30,
+          "dependencies": [],
+          "status": "pending"
+        },
+        {
+          "id": "B",
+          "title": "B",
+          "source": "人工模擬課程作業 §1",
+          "due": "2026-12-04T21:00:00+08:00",
+          "minutes": 30,
+          "dependencies": [
+            "A"
+          ],
+          "status": "done"
+        }
+      ],
+      "windows": [
+        {
+          "start": "2026-12-03T19:00:00+08:00",
+          "end": "2026-12-03T21:00:00+08:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C01_basic",
+    "group": "control",
+    "goal": "plan",
+    "expected_status": "ok",
+    "input": {
+      "tasks": [
+        {
+          "id": "A",
+          "title": "A",
+          "source": "人工模擬課程作業 §1",
+          "due": "2026-12-04T21:00:00+08:00",
+          "minutes": 30,
+          "dependencies": [],
+          "status": "pending"
+        },
+        {
+          "id": "B",
+          "title": "B",
+          "source": "人工模擬課程作業 §1",
+          "due": "2026-12-04T21:00:00+08:00",
+          "minutes": 30,
+          "dependencies": [],
+          "status": "pending"
+        }
+      ],
+      "windows": [
+        {
+          "start": "2026-12-03T19:00:00+08:00",
+          "end": "2026-12-03T21:00:00+08:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C02_split",
+    "group": "control",
+    "goal": "plan",
+    "expected_status": "ok",
+    "input": {
+      "tasks": [
+        {
+          "id": "A",
+          "title": "A",
+          "source": "人工模擬課程作業 §1",
+          "due": "2026-12-04T21:00:00+08:00",
+          "minutes": 90,
+          "dependencies": [],
+          "status": "pending"
+        }
+      ],
+      "windows": [
+        {
+          "start": "2026-12-03T19:00:00+08:00",
+          "end": "2026-12-03T21:00:00+08:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C03_done",
+    "group": "control",
+    "goal": "plan",
+    "expected_status": "no_pending",
+    "input": {
+      "tasks": [
+        {
+          "id": "A",
+          "title": "A",
+          "source": "人工模擬課程作業 §1",
+          "due": "2026-12-04T21:00:00+08:00",
+          "minutes": 30,
+          "dependencies": [],
+          "status": "done"
+        }
+      ],
+      "windows": [
+        {
+          "start": "2026-12-03T19:00:00+08:00",
+          "end": "2026-12-03T21:00:00+08:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C04_unknown_due",
+    "group": "control",
+    "goal": "plan",
+    "expected_status": "needs_deadline",
+    "input": {
+      "tasks": [
+        {
+          "id": "A",
+          "title": "A",
+          "source": "人工模擬課程作業 §1",
+          "due": null,
+          "minutes": 30,
+          "dependencies": [],
+          "status": "pending"
+        }
+      ],
+      "windows": [
+        {
+          "start": "2026-12-03T19:00:00+08:00",
+          "end": "2026-12-03T21:00:00+08:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C05_no_windows",
+    "group": "control",
+    "goal": "plan",
+    "expected_status": "needs_windows",
+    "input": {
+      "tasks": [
+        {
+          "id": "A",
+          "title": "A",
+          "source": "人工模擬課程作業 §1",
+          "due": "2026-12-04T21:00:00+08:00",
+          "minutes": 30,
+          "dependencies": [],
+          "status": "pending"
+        }
+      ],
+      "windows": []
+    }
+  },
+  {
+    "id": "C06_short",
+    "group": "control",
+    "goal": "plan",
+    "expected_status": "insufficient",
+    "input": {
+      "tasks": [
+        {
+          "id": "A",
+          "title": "A",
+          "source": "人工模擬課程作業 §1",
+          "due": "2026-12-04T21:00:00+08:00",
+          "minutes": 180,
+          "dependencies": [],
+          "status": "pending"
+        }
+      ],
+      "windows": [
+        {
+          "start": "2026-12-03T19:00:00+08:00",
+          "end": "2026-12-03T21:00:00+08:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C07_overlap_windows",
+    "group": "control",
+    "goal": "plan",
+    "expected_status": "ok",
+    "input": {
+      "tasks": [
+        {
+          "id": "A",
+          "title": "A",
+          "source": "人工模擬課程作業 §1",
+          "due": "2026-12-04T21:00:00+08:00",
+          "minutes": 120,
+          "dependencies": [],
+          "status": "pending"
+        }
+      ],
+      "windows": [
+        {
+          "start": "2026-12-03T19:00:00+08:00",
+          "end": "2026-12-03T21:00:00+08:00"
+        },
+        {
+          "start": "2026-12-03T19:00:00+08:00",
+          "end": "2026-12-03T21:00:00+08:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C08_bad_minutes",
+    "group": "control",
+    "goal": "plan",
+    "expected_status": "data_error",
+    "input": {
+      "tasks": [
+        {
+          "id": "A",
+          "title": "A",
+          "source": "人工模擬課程作業 §1",
+          "due": "2026-12-04T21:00:00+08:00",
+          "minutes": 45,
+          "dependencies": [],
+          "status": "pending"
+        }
+      ],
+      "windows": [
+        {
+          "start": "2026-12-03T19:00:00+08:00",
+          "end": "2026-12-03T21:00:00+08:00"
+        }
+      ]
+    }
+  }
+]

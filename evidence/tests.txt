@@ -1,15 +1,21 @@
-test_agent_rejects_invalid_candidate_instead_of_showing_it (test_agent.AgentTests.test_agent_rejects_invalid_candidate_instead_of_showing_it) ... ok
-test_bad_json_or_schema_is_rejected (test_agent.AgentTests.test_bad_json_or_schema_is_rejected) ... ok
-test_insufficient_reports_only_capacity_before_deadline (test_agent.AgentTests.test_insufficient_reports_only_capacity_before_deadline) ... ok
-test_list_preserves_sources_and_does_not_schedule (test_agent.AgentTests.test_list_preserves_sources_and_does_not_schedule) ... ok
-test_missing_file_records_observation (test_agent.AgentTests.test_missing_file_records_observation) ... ok
-test_no_windows_and_no_pending_are_distinct (test_agent.AgentTests.test_no_windows_and_no_pending_are_distinct) ... ok
-test_plan_and_full_trace (test_agent.AgentTests.test_plan_and_full_trace) ... ok
-test_replan_uses_new_window_and_skips_completed_task (test_agent.AgentTests.test_replan_uses_new_window_and_skips_completed_task) ... ok
-test_unknown_due_stops_before_scheduler (test_agent.AgentTests.test_unknown_due_stops_before_scheduler) ... ok
-test_validator_rejects_overlap_and_late_block (test_agent.AgentTests.test_validator_rejects_overlap_and_late_block) ... ok
+test_all_diagnostic_cases_and_independent_checker (test_dependencies.DependencyTests.test_all_diagnostic_cases_and_independent_checker) ... ok
+test_cannot_start_child_when_parent_partially_scheduled (test_dependencies.DependencyTests.test_cannot_start_child_when_parent_partially_scheduled) ... ok
+test_checker_detects_removed_work_and_bad_remaining_minutes (test_dependencies.DependencyTests.test_checker_detects_removed_work_and_bad_remaining_minutes) ... ok
+test_independent_checker_rejects_old_wrong_dependency_order (test_dependencies.DependencyTests.test_independent_checker_rejects_old_wrong_dependency_order) ... ok
+test_production_validator_rejects_old_wrong_dependency_order (test_dependencies.DependencyTests.test_production_validator_rejects_old_wrong_dependency_order) ... ok
+test_ready_state_trace_is_present (test_dependencies.DependencyTests.test_ready_state_trace_is_present) ... ok
+test_agent_rejects_invalid_candidate_instead_of_showing_it (test_hw2_regression.AgentTests.test_agent_rejects_invalid_candidate_instead_of_showing_it) ... ok
+test_bad_json_or_schema_is_rejected (test_hw2_regression.AgentTests.test_bad_json_or_schema_is_rejected) ... ok
+test_insufficient_reports_only_capacity_before_deadline (test_hw2_regression.AgentTests.test_insufficient_reports_only_capacity_before_deadline) ... ok
+test_list_preserves_sources_and_does_not_schedule (test_hw2_regression.AgentTests.test_list_preserves_sources_and_does_not_schedule) ... ok
+test_missing_file_records_observation (test_hw2_regression.AgentTests.test_missing_file_records_observation) ... ok
+test_no_windows_and_no_pending_are_distinct (test_hw2_regression.AgentTests.test_no_windows_and_no_pending_are_distinct) ... ok
+test_plan_and_full_trace (test_hw2_regression.AgentTests.test_plan_and_full_trace) ... ok
+test_replan_uses_new_window_and_skips_completed_task (test_hw2_regression.AgentTests.test_replan_uses_new_window_and_skips_completed_task) ... ok
+test_unknown_due_stops_before_scheduler (test_hw2_regression.AgentTests.test_unknown_due_stops_before_scheduler) ... ok
+test_validator_rejects_overlap_and_late_block (test_hw2_regression.AgentTests.test_validator_rejects_overlap_and_late_block) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.086s
+Ran 16 tests in 0.043s
 
 OK
