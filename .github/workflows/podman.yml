@@ -1,4 +1,4 @@
-name: Podman verification
+name: Podman HW3 experiment
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -7,20 +7,20 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
-      - name: Build and verify
+      - name: Test and compare inside Podman
         run: |
           if ! command -v podman; then
             sudo apt-get update
             sudo apt-get install -y podman
           fi
-          podman build -t coursepilot:hw2 .
-          podman run --rm --network none --entrypoint python coursepilot:hw2 -m unittest discover -s tests -v
-          mkdir -p /tmp/coursepilot-evidence
-          podman run --rm --network none coursepilot:hw2 plan --case success > /tmp/coursepilot-evidence/success.json
-          podman run --rm --network none coursepilot:hw2 plan --case unknown > /tmp/coursepilot-evidence/unknown.json
-          podman run --rm --network none coursepilot:hw2 plan --case short > /tmp/coursepilot-evidence/short.json
-          python3 -c 'import json,pathlib; p=pathlib.Path("/tmp/coursepilot-evidence"); assert all(json.loads((p/f"{n}.json").read_text())["status"] == s for n,s in (("success","ok"),("unknown","needs_deadline"),("short","insufficient")))'
+          podman build -t coursepilot:hw3 .
+          mkdir -p evidence-ci
+          set -o pipefail
+          podman run --rm --network none --entrypoint python coursepilot:hw3 -m unittest discover -s tests -v 2>&1 | tee evidence-ci/tests.txt
+          podman run --rm --network none --user 0:0 -v "$PWD/evidence-ci:/results:Z" --entrypoint python coursepilot:hw3 experiment.py --output /results
+          podman run --rm --network none coursepilot:hw3 plan --case dependency > evidence-ci/dependency-demo.json
       - uses: actions/upload-artifact@v6
+        if: always()
         with:
-          name: podman-traces
-          path: /tmp/coursepilot-evidence
+          name: hw3-podman-experiment
+          path: evidence-ci
