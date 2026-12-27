@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "events": [
+    {
+      "path": "/api/state",
+      "status": 200,
+      "bytes": 363
+    },
+    {
+      "path": "/api/state",
+      "status": 200,
+      "bytes": 479
+    },
+    {
+      "path": "/api/state",
+      "status": 200,
+      "bytes": 535
+    },
+    {
+      "path": "/api/preview",
+      "status": 200,
+      "bytes": 4002
+    },
+    {
+      "path": "/api/confirm",
+      "status": 200,
+      "bytes": 4524
+    },
+    {
+      "path": "/api/export?id=837e367179fb4688ae12bb91c9847c07",
+      "status": 200,
+      "bytes": 261
+    },
+    {
+      "path": "/api/history",
+      "status": 200,
+      "bytes": 226
+    }
+  ]
+}

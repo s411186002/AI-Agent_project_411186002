@@ -1,0 +1,23 @@
+{
+  "python": "3.12.16 (main, Dec 19 2026, 03:02:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+  "repeats": 5,
+  "dataset_sha256": "011bdff4e8501821847a28cc24756183109f210be359b7cd3ebdfdd3c083fd27",
+  "baseline_sha256": "daea0d6679ee59501a6ab41e98160376c928810c557809476cb47ce4833e80a1",
+  "before": {
+    "passed": 9,
+    "total": 16,
+    "dependency_passed": 1,
+    "control_passed": 8,
+    "mean_ms": 0.0813214375002147,
+    "mean_tool_calls": 2.5
+  },
+  "after": {
+    "passed": 16,
+    "total": 16,
+    "dependency_passed": 8,
+    "control_passed": 8,
+    "mean_ms": 0.08129878749958408,
+    "mean_tool_calls": 2.125
+  }
+}

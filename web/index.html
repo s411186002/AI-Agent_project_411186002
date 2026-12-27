@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoursePilot 課程任務規劃</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body><header><div><small>個人學習工作區</small><h1>CoursePilot 課程任務規劃</h1><p>整理任務與可用時間，先檢視草稿，再確認每週計畫。</p></div><button id="reload">重新載入</button></header>
+<main><p id="message" role="status" aria-live="polite">正在載入資料…</p>
+<section><h2>1　課程任務</h2><p>截止與可用時間採臺北時間，請設定為整點或半點。預估工時為 30 分鐘的倍數。</p>
+<form id="task-form"><input type="hidden" id="editing">
+<label>任務名稱<input id="title" required maxlength="150" placeholder="例如：完成資料庫報告"></label>
+<label>截止時間，可留空<input id="due" type="datetime-local" step="1800"></label>
+<label>預估分鐘<input id="minutes" type="number" min="30" max="10080" step="30" value="60" required></label>
+<label>來源文件或段落<input id="source" required maxlength="250" placeholder="課綱第 3 頁"></label>
+<label>前置任務 ID，多項以逗號分隔<input id="deps" placeholder="先從下方清單取得 ID"></label>
+<div class="actions"><button type="submit">儲存任務</button><button type="button" id="cancel-edit" class="secondary">取消編輯</button></div></form>
+<div class="scroll"><table><thead><tr><th>ID 與名稱</th><th>期限與工時</th><th>來源與前置</th><th>狀態與操作</th></tr></thead><tbody id="tasks"></tbody></table></div></section>
+<section><h2>2　可用時段</h2><p>請先扣除上課、打工等固定活動；一次規劃最多七天範圍，重疊時段會自動去重。</p>
+<form id="window-form"><label>開始<input id="start" type="datetime-local" step="1800" required></label><label>結束<input id="end" type="datetime-local" step="1800" required></label><button type="submit">新增時段</button></form>
+<ul id="windows"></ul></section>
+<section><div class="section-head"><h2>3　規劃與確認</h2><button id="preview">產生排程草稿</button></div>
+<p>排程會先安排前置任務。若時間不足，請檢查未安排工時；部分計畫也可在檢視後確認。</p>
+<div id="plan"><p class="muted">尚未產生草稿。</p></div><details><summary>工具執行追蹤</summary><pre id="trace">尚無紀錄</pre></details></section>
+<section><h2>4　已確認的歷史計畫</h2><p>歷史版本保留當時的任務與時段。修改進度後，請重新產生草稿。</p><ul id="history"></ul></section>
+<section><h2>備份與匯入</h2><p>匯入會取代目前的任務與時段，歷史計畫仍保留。先下載備份，再選擇 JSON 檔並按匯入。</p>
+<div class="actions"><button id="backup" class="secondary">下載工作區 JSON</button><label>選擇 JSON 檔<input type="file" id="file" accept=".json,application/json"></label><button id="import" class="secondary">確認匯入並取代工作區</button></div></section>
+</main><footer>CoursePilot 個人專案　單一使用者本機版</footer></body></html>

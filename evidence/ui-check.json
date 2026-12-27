@@ -1,0 +1,10 @@
+{
+  "method": "實際瀏覽器介面人工操作檢查，非自動測試",
+  "environment": "本機 Python server，127.0.0.1:8766",
+  "checks": [
+    {"action":"填寫資料庫報告、截止與來源並儲存","observed":"清單出現任務，顯示已儲存","passed":true},
+    {"action":"新增 2026-12-24 19:00 至 21:00 時段","observed":"清單顯示時段","passed":true},
+    {"action":"產生排程草稿","observed":"兩個半小時區塊、確認按鈕","passed":true},
+    {"action":"確認並保存","observed":"歷史計畫出現、CSV 下載連結出現","passed":true}
+  ]
+}

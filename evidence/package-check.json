@@ -1,0 +1,31 @@
+{
+  "required_files": 25,
+  "missing": [],
+  "sha256": {
+    "README.md": "cca4f6820af3e003a1052bb148b99603ac9237d098889105099287480ac13c8e",
+    "Containerfile": "5587e9d8ca38b7133513a5d9b9db2d53d178cca3f3210da6aefb9d2d9a296f5e",
+    ".containerignore": "f36c816563297461f38941b903288369afa6c98624fb52c1cd448b9f12a93831",
+    ".gitignore": "3e586f5baca9fc96bc2ad000f29df040747fdc849d277a5cc13649d10e220b21",
+    ".github/workflows/podman.yml": "e0328f10241e8f1951776f8d3cd47678c5db33e6a0144ba7b56bfabce929bc4d",
+    "requirements.txt": "202ef80d698c266118d4cab44beeef1e7dbea1d326ecc35f95824f3301eadaf7",
+    "coursepilot.py": "4ebfe4466b8018a449c5975950bd1159ee074b07af09b8ccdc2ee51a142c714b",
+    "server.py": "b9c1142e753cdacb32652e8e6df28513b821bfae145b35e0fa972cda508066f0",
+    "service.py": "13d9d2a007197c85582befebcd9384c3d09617fb347ce8e26283905ed5874c28",
+    "experiment.py": "8d17d81fe9f00d924d1878a25f869133c1ad7e435add32ca092a38a249b30790",
+    "baseline/coursepilot_hw2.py": "daea0d6679ee59501a6ab41e98160376c928810c557809476cb47ce4833e80a1",
+    "baseline/coursepilot_hw3.py": "d0b5111165ebe9143534e9040db9a479e6ba4e7fbb643f12b1be7811fef555de",
+    "data/experiment_cases.json": "011bdff4e8501821847a28cc24756183109f210be359b7cd3ebdfdd3c083fd27",
+    "data/dependency.json": "6286fca524525f1a08169ebfa2579a92db54389f2c45419fed387a912427f643",
+    "web/index.html": "a033772404312726ef074e39a1855ee05f0dacea3ea8b5ea55c7ae565b00c3dc",
+    "web/app.js": "ff43790aace889830ce5e21c9f606cd627b4fa3a7f8ef078e050eb76b2099a48",
+    "web/style.css": "4db9049552abd7668e905e013915a732b12d3f276a1b76b462e51db6c287e231",
+    "tests/test_service.py": "65fd3629c81299daa2ce7b7fa0d381042e397a3873129e171e33f7109cbf1286",
+    "tests/test_http.py": "d65d2c4bd5df89644429bad81109d339dc0ef2fcecac7d384c9f6cdda60aaf4c",
+    "docs/Project_Plan_Final.pdf": "0b56428b7b9d2655e0d2f77f735967dede03dc337e62faf7015ab188ac4a4d57",
+    "docs/Technical_Report.pdf": "ad740d9456b9ec8c10caa619f0f53a54b22bdfc2e5f031bbd750710ee6f4b5fb",
+    "docs/Self_Assessment.pdf": "68fcd0aa81f0e02f7cf4f2e45c5c1b21fd4b9d574aefe406593ade2100adf5c8",
+    "docs/TRACEABILITY.md": "b942fb9f708b67869d525fd9bca1ddd412885c7d9099430ad73d29ba21cc3efb",
+    "docs/DEMO.md": "ea87cc2c4d55d1ce679efce1de4d32462eebbe61ca23c3d0dbd9acf0656ce24c",
+    "docs/SUBMISSION.md": "e73c0cd08697c9941c4a406f76ad5a6f631d3d2120367a31b939625ff516a45b"
+  }
+}

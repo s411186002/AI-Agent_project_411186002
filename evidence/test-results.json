@@ -1,0 +1,189 @@
+{
+  "python": "3.12.16 (main, Dec  8 2026, 22:33:02) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "total": 36,
+  "passed": 36,
+  "successful": true,
+  "cases": [
+    {
+      "test": "test_dependencies.DependencyTests.test_all_diagnostic_cases_and_independent_checker",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_dependencies.DependencyTests.test_cannot_start_child_when_parent_partially_scheduled",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_dependencies.DependencyTests.test_checker_detects_removed_work_and_bad_remaining_minutes",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_dependencies.DependencyTests.test_independent_checker_rejects_old_wrong_dependency_order",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_dependencies.DependencyTests.test_production_validator_rejects_old_wrong_dependency_order",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_dependencies.DependencyTests.test_ready_state_trace_is_present",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_http.HttpTests.test_body_size_rejected",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_http.HttpTests.test_end_to_end_import_preview_confirm_export",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_http.HttpTests.test_foreign_host_rejected",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_http.HttpTests.test_health",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_http.HttpTests.test_invalid_json_is_400",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_http.HttpTests.test_missing_token_rejected",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_http.HttpTests.test_ui_and_assets",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_http.HttpTests.test_unknown_route_is_404",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_hw2_regression.AgentTests.test_agent_rejects_invalid_candidate_instead_of_showing_it",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_hw2_regression.AgentTests.test_bad_json_or_schema_is_rejected",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_hw2_regression.AgentTests.test_insufficient_reports_only_capacity_before_deadline",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_hw2_regression.AgentTests.test_list_preserves_sources_and_does_not_schedule",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_hw2_regression.AgentTests.test_missing_file_records_observation",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_hw2_regression.AgentTests.test_no_windows_and_no_pending_are_distinct",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_hw2_regression.AgentTests.test_plan_and_full_trace",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_hw2_regression.AgentTests.test_replan_uses_new_window_and_skips_completed_task",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_hw2_regression.AgentTests.test_unknown_due_stops_before_scheduler",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_hw2_regression.AgentTests.test_validator_rejects_overlap_and_late_block",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_service.ServiceTests.test_changed_progress_invalidates_draft",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_service.ServiceTests.test_confirm_is_idempotent",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_service.ServiceTests.test_confirmed_snapshot_is_immutable",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_service.ServiceTests.test_csv_escapes_formula",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_service.ServiceTests.test_csv_requires_confirmation",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_service.ServiceTests.test_draft_is_not_confirmed_history",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_service.ServiceTests.test_empty_input_does_not_create_draft",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_service.ServiceTests.test_invalid_data_rolls_back",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_service.ServiceTests.test_partial_plan_keeps_remaining_minutes",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_service.ServiceTests.test_persistence_after_reopen",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_service.ServiceTests.test_stale_workspace_is_rejected",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "test": "test_service.ServiceTests.test_unknown_deadline_asks_for_confirmation",
+      "expected": "pass",
+      "actual": "pass"
+    }
+  ]
+}
