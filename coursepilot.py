@@ -70,7 +70,15 @@ def build_schedule(tasks, windows):
 
 
 def validate_schedule(tasks, windows, blocks):
+    if (not isinstance(blocks, list) or any(
+            not isinstance(b, dict) or not isinstance(b.get("id"), str)
+            or not isinstance(b.get("start"), str) or not isinstance(b.get("end"), str)
+            for b in blocks)):
+        return {"valid": False, "errors": ["候選區塊格式不正確"],
+                "remaining_minutes": {t["id"]: t["minutes"] for t in tasks}}
     result = old.validate_schedule(tasks, windows, blocks)
+    if not result["valid"]:
+        return result
     for task in tasks:
         own = [b for b in blocks if b.get("id") == task["id"]]
         if not own:

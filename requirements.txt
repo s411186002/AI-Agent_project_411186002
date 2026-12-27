@@ -1,0 +1,2 @@
+# Application, unit tests and experiment: Python 3.12 standard library only.
+# Report regeneration only: reportlab and Pillow (not needed to run the application).
