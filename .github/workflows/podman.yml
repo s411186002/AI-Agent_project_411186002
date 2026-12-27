@@ -1,4 +1,4 @@
-name: Podman HW3 experiment
+name: CoursePilot Final verification
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -7,20 +7,34 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
-      - name: Test and compare inside Podman
+      - name: Build, test and compare in Podman
+        shell: bash
         run: |
+          set -euo pipefail
+          python3 tools/verify_submission.py
           if ! command -v podman; then
             sudo apt-get update
             sudo apt-get install -y podman
           fi
-          podman build -t coursepilot:hw3 .
           mkdir -p evidence-ci
-          set -o pipefail
-          podman run --rm --network none --entrypoint python coursepilot:hw3 -m unittest discover -s tests -v 2>&1 | tee evidence-ci/tests.txt
-          podman run --rm --network none --user 0:0 -v "$PWD/evidence-ci:/results:Z" --entrypoint python coursepilot:hw3 experiment.py --output /results
-          podman run --rm --network none coursepilot:hw3 plan --case dependency > evidence-ci/dependency-demo.json
+          podman build --format docker -t coursepilot:final .
+          podman run --rm --network none coursepilot:final python -m unittest discover -s tests -v 2>&1 | tee evidence-ci/tests.txt
+          podman run --rm --network none --user 0:0 -v "$PWD/evidence-ci:/results:Z" coursepilot:final python experiment.py --output /results
+          podman run -d --name coursepilot-final-ci -p 127.0.0.1:8765:8765 -v coursepilot-ci-state:/state coursepilot:final
+          trap 'podman rm -f coursepilot-final-ci || true' EXIT
+          for i in $(seq 1 30); do
+            if curl --fail http://127.0.0.1:8765/health > evidence-ci/health.json; then break; fi
+            sleep 1
+          done
+          python3 tools/smoke.py --url http://127.0.0.1:8765 --output evidence-ci/http-smoke.json
+          podman restart coursepilot-final-ci
+          for i in $(seq 1 30); do
+            if curl --fail http://127.0.0.1:8765/health > /dev/null; then break; fi
+            sleep 1
+          done
+          python3 tools/smoke.py --url http://127.0.0.1:8765 --check-persistence --output evidence-ci/restart.json
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: hw3-podman-experiment
+          name: coursepilot-final-evidence
           path: evidence-ci
